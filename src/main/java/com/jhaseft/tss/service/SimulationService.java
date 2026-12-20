@@ -1,9 +1,11 @@
 package com.jhaseft.tss.service;
 
 import com.jhaseft.tss.dto.HistogramBinDTO;
+import com.jhaseft.tss.dto.NumericParseResultDTO;
 import com.jhaseft.tss.dto.SimulationResultDTO;
 import com.jhaseft.tss.model.*;
 import com.jhaseft.tss.repository.*;
+import com.jhaseft.tss.service.parsing.NumericAnswerParser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,19 +15,27 @@ import java.util.stream.Collectors;
 @Service
 public class SimulationService {
 
+    // Mismo rango aceptado que el dashboard y el módulo multivariable (0–45 años): así los tres
+    // módulos usan una sola definición de "dato numérico válido" (M09 · CP-12). Antes la simulación
+    // declaraba n = respuestas no vacías (183) pero promediaba otro conjunto; ahora n = válidos (180).
+    private static final double NUM_MIN = 0, NUM_MAX = 45;
+
     private final QuestionRepository questionRepo;
     private final QuestionOptionRepository optionRepo;
     private final SubmissionRepository submissionRepo;
     private final SubmissionAnswerRepository answerRepo;
+    private final NumericAnswerParser numericParser;
 
     public SimulationService(QuestionRepository questionRepo,
                               QuestionOptionRepository optionRepo,
                               SubmissionRepository submissionRepo,
-                              SubmissionAnswerRepository answerRepo) {
+                              SubmissionAnswerRepository answerRepo,
+                              NumericAnswerParser numericParser) {
         this.questionRepo = questionRepo;
         this.optionRepo = optionRepo;
         this.submissionRepo = submissionRepo;
         this.answerRepo = answerRepo;
+        this.numericParser = numericParser;
     }
 
     @Transactional(readOnly = true)
@@ -38,12 +48,12 @@ public class SimulationService {
         List<Long> subIds = submissionRepo.findBySurveyId(surveyId)
                 .stream().map(Submission::getId).toList();
 
-        List<String> values = answerRepo.findByQuestionIdAndSubmissionIdIn(questionId, subIds)
+        List<SubmissionAnswer> answers = answerRepo.findByQuestionIdAndSubmissionIdIn(questionId, subIds)
                 .stream()
                 .filter(a -> !a.isNotApplicable() && a.getNormalizedValue() != null
                         && !a.getNormalizedValue().isBlank())
-                .map(SubmissionAnswer::getNormalizedValue)
                 .toList();
+        List<String> values = answers.stream().map(SubmissionAnswer::getNormalizedValue).toList();
 
         if (values.isEmpty()) throw new IllegalArgumentException("No hay respuestas para esta pregunta.");
 
@@ -51,19 +61,30 @@ public class SimulationService {
         result.setQuestionText(q.getText());
         result.setQuestionType(q.getType().name());
         result.setIterations(iterations);
-        result.setN(values.size());
-
-        boolean isNumeric = q.getType() == QuestionType.NUMERIC
-                || q.getType() == QuestionType.LIKERT
-                || q.getType() == QuestionType.MATRIX_LIKERT;
 
         List<QuestionOption> opts = optionRepo.findByQuestionIdOrderByPosition(questionId);
 
-        if (isNumeric || isLikertNumeric(values, opts)) {
+        if (q.getType() == QuestionType.NUMERIC) {
+            // Numérica: se parsea el crudo con el MISMO rango 0–45 del dashboard. n = válidos (180),
+            // no respuestas no vacías (183). El total crudo se informa aparte para trazabilidad.
+            double[] nums = answers.stream()
+                    .map(a -> numericParser.parse(a.getRawValue(), NUM_MIN, NUM_MAX))
+                    .filter(r -> r.isValid() && r.getNumericValue() != null)
+                    .mapToDouble(NumericParseResultDTO::getNumericValue)
+                    .toArray();
+            if (nums.length == 0) throw new IllegalArgumentException("No hay valores numéricos válidos.");
+            result.setN(nums.length);
+            bootstrapMean(result, nums, iterations);
+        } else if (q.getType() == QuestionType.LIKERT || q.getType() == QuestionType.MATRIX_LIKERT
+                || isLikertNumeric(values, opts)) {
+            // Likert: se promedian los niveles con valor numérico; "No sabe" (sin número) no puntúa
+            // y por eso no entra en el n ni en la media, pero sí sigue contándose en la distribución.
             double[] nums = toNumericArray(values, opts);
             if (nums.length == 0) throw new IllegalArgumentException("No hay valores numéricos.");
+            result.setN(nums.length);
             bootstrapMean(result, nums, iterations);
         } else {
+            result.setN(values.size());
             bootstrapProportions(result, values, opts, iterations);
         }
 

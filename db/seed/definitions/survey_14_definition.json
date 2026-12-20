@@ -1,0 +1,1010 @@
+{
+  "name": "Encuesta a Empleadores - Carrera de Ingeniería de Sistemas",
+  "origin": "GOOGLE_FORMS",
+  "likertScales": [
+    {
+      "name": "Empleadores acuerdo 4",
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "position": 0,
+      "columnName": "Dirección de correo electrónico",
+      "text": "Correo electrónico",
+      "type": "EMAIL",
+      "section": null,
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": true,
+      "options": []
+    },
+    {
+      "position": 1,
+      "columnName": "Nombre de la Empresa o Institución",
+      "text": "Nombre de la Empresa o Institución",
+      "type": "TEXT_SHORT",
+      "section": null,
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": true,
+      "options": []
+    },
+    {
+      "position": 2,
+      "columnName": "Tipo de organización",
+      "text": "Tipo de organización",
+      "type": "SINGLE_NOMINAL",
+      "section": null,
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Público",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "Privado",
+          "numericValue": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "columnName": "Tamaño de la organización",
+      "text": "Tamaño de la organización",
+      "type": "SINGLE_ORDINAL",
+      "section": null,
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Micro (hasta 10 funcionarios)",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "Pequeña (entre 11 a 30 funcionarios)",
+          "numericValue": null,
+          "position": 2
+        },
+        {
+          "displayText": "Mediana (entre 31 a 99 funcionarios)",
+          "numericValue": null,
+          "position": 3
+        },
+        {
+          "displayText": "Grande (100 funcionarios o más)",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "columnName": "Indique el rubro o sector principal de la organización en la que se desempeña laboralmente el profesional titulado de la Carrera de Ingeniería de Sistemas.",
+      "text": "Indique el rubro o sector principal de la organización en la que se desempeña laboralmente el profesional titulado de la Carrera de Ingeniería de Sistemas.",
+      "type": "SINGLE_NOMINAL",
+      "section": null,
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Desarrollo de software",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "Servicios de tecnologías de información (TI)",
+          "numericValue": null,
+          "position": 2
+        },
+        {
+          "displayText": "Telecomunicaciones y redes",
+          "numericValue": null,
+          "position": 3
+        },
+        {
+          "displayText": "Soporte técnico y mantenimiento de sistemas",
+          "numericValue": null,
+          "position": 4
+        },
+        {
+          "displayText": "Consultoría en sistemas / transformación digital",
+          "numericValue": null,
+          "position": 5
+        },
+        {
+          "displayText": "Banca y servicios financieros",
+          "numericValue": null,
+          "position": 6
+        },
+        {
+          "displayText": "Instituciones públicas / gobierno",
+          "numericValue": null,
+          "position": 7
+        },
+        {
+          "displayText": "Educación e investigación",
+          "numericValue": null,
+          "position": 8
+        },
+        {
+          "displayText": "Industria y manufactura",
+          "numericValue": null,
+          "position": 9
+        },
+        {
+          "displayText": "Comercio y comercio electrónico",
+          "numericValue": null,
+          "position": 10
+        },
+        {
+          "displayText": "Salud",
+          "numericValue": null,
+          "position": 11
+        },
+        {
+          "displayText": "Seguridad informática / ciberseguridad",
+          "numericValue": null,
+          "position": 12
+        },
+        {
+          "displayText": "Análisis de datos / inteligencia de negocios",
+          "numericValue": null,
+          "position": 13
+        },
+        {
+          "displayText": "Startups o emprendimientos tecnológicos",
+          "numericValue": null,
+          "position": 14
+        },
+        {
+          "displayText": "Otros",
+          "numericValue": null,
+          "position": 15
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "columnName": "¿La organización ha contratado Ingenieros de la carrera de Sistemas en los últimos 5 años?",
+      "text": "¿La organización ha contratado Ingenieros de la carrera de Sistemas en los últimos 5 años?",
+      "type": "SINGLE_NOMINAL",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Sí",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "No",
+          "numericValue": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "columnName": "Considerando las necesidades actuales y proyectadas de la organización, ¿existe la posibilidad de incorporar Ingenieros de Sistemas en su equipo de trabajo durante los próximos años?",
+      "text": "Considerando las necesidades actuales y proyectadas de la organización, ¿existe la posibilidad de incorporar Ingenieros de Sistemas en su equipo de trabajo durante los próximos años?",
+      "type": "SINGLE_NOMINAL",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Sí, existe una alta probabilidad de contratación",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "Sí, dependiendo del crecimiento o nuevos proyectos de la organización",
+          "numericValue": null,
+          "position": 2
+        },
+        {
+          "displayText": "No se tiene prevista la contratación actualmente",
+          "numericValue": null,
+          "position": 3
+        },
+        {
+          "displayText": "No requiere profesionales del área de Sistemas",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "columnName": "¿Qué nivel de formación académica o actualización profesional, demanda su organización para contratar nuevos profesionales del área?",
+      "text": "¿Qué nivel de formación académica o actualización profesional, demanda su organización para contratar nuevos profesionales del área?",
+      "type": "SINGLE_ORDINAL",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Licenciatura",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "Diplomado",
+          "numericValue": null,
+          "position": 2
+        },
+        {
+          "displayText": "Especialidad",
+          "numericValue": null,
+          "position": 3
+        },
+        {
+          "displayText": "Maestría",
+          "numericValue": null,
+          "position": 4
+        },
+        {
+          "displayText": "Doctorado",
+          "numericValue": null,
+          "position": 5
+        },
+        {
+          "displayText": "Post- doctorado",
+          "numericValue": null,
+          "position": 6
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "columnName": "¿A través de qué medio convoca a profesionales en su organización (empresa o institución)?",
+      "text": "¿A través de qué medio convoca a profesionales en su organización (empresa o institución)?",
+      "type": "SINGLE_NOMINAL",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Medios escritos y audiovisuales",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "Internet y Redes sociales",
+          "numericValue": null,
+          "position": 2
+        },
+        {
+          "displayText": "Postulación competitiva (convocatorias públicas y privadas)",
+          "numericValue": null,
+          "position": 3
+        },
+        {
+          "displayText": "Oferta profesional personal",
+          "numericValue": null,
+          "position": 4
+        },
+        {
+          "displayText": "Recomendación de terceros",
+          "numericValue": null,
+          "position": 5
+        },
+        {
+          "displayText": "Otros",
+          "numericValue": null,
+          "position": 6
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "columnName": "¿Qué tipo de cargos desempeñan los profesionales titulados de la Carrera de Ingeniería de Sistemas en su organización?",
+      "text": "¿Qué tipo de cargos desempeñan los profesionales titulados de la Carrera de Ingeniería de Sistemas en su organización?",
+      "type": "MULTIPLE_CHOICE",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "De apoyo / asistencia tecnológica",
+          "numericValue": null,
+          "position": 1
+        },
+        {
+          "displayText": "Técnico (desarrollo de software, administración de sistemas, redes, bases de datos, soporte TI)",
+          "numericValue": null,
+          "position": 2
+        },
+        {
+          "displayText": "Analista (sistemas, datos, procesos o soluciones tecnológicas)",
+          "numericValue": null,
+          "position": 3
+        },
+        {
+          "displayText": "Especialista (ciberseguridad, arquitectura de software, infraestructura tecnológica, entre otros)",
+          "numericValue": null,
+          "position": 4
+        },
+        {
+          "displayText": "Supervisor / Coordinador de área tecnológica",
+          "numericValue": null,
+          "position": 5
+        },
+        {
+          "displayText": "Jefatura o Gerencial (gestión de proyectos, dirección de TI, transformación digital)",
+          "numericValue": null,
+          "position": 6
+        },
+        {
+          "displayText": "Consultor tecnológico",
+          "numericValue": null,
+          "position": 7
+        },
+        {
+          "displayText": "Otro:",
+          "numericValue": null,
+          "position": 8
+        },
+        {
+          "displayText": "Docentes",
+          "numericValue": null,
+          "position": 999
+        },
+        {
+          "displayText": "Control de calidad se software",
+          "numericValue": null,
+          "position": 999
+        },
+        {
+          "displayText": "Analista (sistemas, datos, procesos o soluciones tecnológicas),",
+          "numericValue": null,
+          "position": 999
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "columnName": "Desde su experiencia en el sector laboral, ¿qué nuevas áreas de conocimiento, tecnologías o tendencias emergentes considera importantes para la formación del profesional de Ingeniería de Sistemas?",
+      "text": "Desde su experiencia en el sector laboral, ¿qué nuevas áreas de conocimiento, tecnologías o tendencias emergentes considera importantes para la formación del profesional de Ingeniería de Sistemas?",
+      "type": "TEXT_LONG",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": []
+    },
+    {
+      "position": 11,
+      "columnName": "¿Cuáles son las nuevas herramientas tecnológicas (software, plataformas o entornos de desarrollo) que, a su criterio, debería conocer y manejar el profesional titulado de la Carrera de Ingeniería de Sistemas?",
+      "text": "¿Cuáles son las nuevas herramientas tecnológicas (software, plataformas o entornos de desarrollo) que, a su criterio, debería conocer y manejar el profesional titulado de la Carrera de Ingeniería de Sistemas?",
+      "type": "TEXT_LONG",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": []
+    },
+    {
+      "position": 12,
+      "columnName": "Desde su experiencia en el ámbito laboral, ¿qué habilidades, competencias y destrezas considera fundamentales que debe desarrollar el profesional de Ingeniería de Sistemas para responder adecuadamente a las necesidades de la organización y del mercado laboral?",
+      "text": "Desde su experiencia en el ámbito laboral, ¿qué habilidades, competencias y destrezas considera fundamentales que debe desarrollar el profesional de Ingeniería de Sistemas para responder adecuadamente a las necesidades de la organización y del mercado laboral?",
+      "type": "TEXT_LONG",
+      "section": "EMPLEABILIDAD",
+      "matrixGroup": null,
+      "likertScaleName": null,
+      "personalData": false,
+      "options": []
+    },
+    {
+      "position": 13,
+      "columnName": "La Carrera de Ingeniería de Sistemas de la Universidad Mayor de San Simón brinda confianza a nuestra organización como formadora de profesionales del área tecnológica.",
+      "text": "La Carrera de Ingeniería de Sistemas de la Universidad Mayor de San Simón brinda confianza a nuestra organización como formadora de profesionales del área tecnológica.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "columnName": "Considero que el título profesional otorgado por la Carrera de Ingeniería de Sistemas es consistente con el nivel de formación y las competencias demostradas por sus titulados.",
+      "text": "Considero que el título profesional otorgado por la Carrera de Ingeniería de Sistemas es consistente con el nivel de formación y las competencias demostradas por sus titulados.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "columnName": "Las autoridades de la Carrera de Ingeniería de Sistemas consultan regularmente nuestra opinión como empleadores respecto al perfil profesional y las competencias requeridas en el ámbito laboral.",
+      "text": "Las autoridades de la Carrera de Ingeniería de Sistemas consultan regularmente nuestra opinión como empleadores respecto al perfil profesional y las competencias requeridas en el ámbito laboral.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "columnName": "Conozco el perfil profesional y las competencias de egreso declaradas por la Carrera de Ingeniería de Sistemas.",
+      "text": "Conozco el perfil profesional y las competencias de egreso declaradas por la Carrera de Ingeniería de Sistemas.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "columnName": "El perfil profesional declarado por la Carrera de Ingeniería de Sistemas es coherente con el desempeño laboral demostrado por sus titulados.",
+      "text": "El perfil profesional declarado por la Carrera de Ingeniería de Sistemas es coherente con el desempeño laboral demostrado por sus titulados.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "columnName": "La formación proporcionada por la Carrera de Ingeniería de Sistemas permite a sus titulados alcanzar un desempeño destacado tanto en el ámbito profesional como en su formación integral.",
+      "text": "La formación proporcionada por la Carrera de Ingeniería de Sistemas permite a sus titulados alcanzar un desempeño destacado tanto en el ámbito profesional como en su formación integral.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "columnName": "La Carrera de Ingeniería de Sistemas considera nuestra opinión como empleadores e incorpora las necesidades del sector laboral en la definición y mejora de actividades de formación práctica, pasantías y modalidades de titulación.",
+      "text": "La Carrera de Ingeniería de Sistemas considera nuestra opinión como empleadores e incorpora las necesidades del sector laboral en la definición y mejora de actividades de formación práctica, pasantías y modalidades de titulación.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "columnName": "El desempeño profesional de los titulados de Ingeniería de Sistemas evidencia el desarrollo de competencias laborales como: comunicación efectiva, análisis y resolución de problemas, pensamiento crítico, aprendizaje continuo, trabajo en equipo, iniciativa personal y manejo adecuado de tecnologías de información.",
+      "text": "El desempeño profesional de los titulados de Ingeniería de Sistemas evidencia el desarrollo de competencias laborales como: comunicación efectiva, análisis y resolución de problemas, pensamiento crítico, aprendizaje continuo, trabajo en equipo, iniciativa personal y manejo adecuado de tecnologías de información.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "columnName": "Los profesionales titulados de Ingeniería de Sistemas demuestran valores y actitudes relacionados con la ética profesional, responsabilidad social, inclusión, diversidad, respeto a los derechos humanos y compromiso con el medio ambiente.",
+      "text": "Los profesionales titulados de Ingeniería de Sistemas demuestran valores y actitudes relacionados con la ética profesional, responsabilidad social, inclusión, diversidad, respeto a los derechos humanos y compromiso con el medio ambiente.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "columnName": "He participado en procesos de recopilación de información, evaluación o retroalimentación relacionados con el desempeño laboral de los titulados de la Carrera de Ingeniería de Sistemas.",
+      "text": "He participado en procesos de recopilación de información, evaluación o retroalimentación relacionados con el desempeño laboral de los titulados de la Carrera de Ingeniería de Sistemas.",
+      "type": "MATRIX_LIKERT",
+      "section": "FORMACIÓN Y PERFIL PROFESIONAL",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "columnName": "La Carrera de Ingeniería de Sistemas mantiene vínculos con organizaciones e instituciones que generan oportunidades laborales para sus titulados.",
+      "text": "La Carrera de Ingeniería de Sistemas mantiene vínculos con organizaciones e instituciones que generan oportunidades laborales para sus titulados.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "columnName": "He participado en actividades de vinculación con el entorno laboral y tecnológico organizadas por la Carrera de Ingeniería de Sistemas o la Facultad de Ciencias y Tecnología.",
+      "text": "He participado en actividades de vinculación con el entorno laboral y tecnológico organizadas por la Carrera de Ingeniería de Sistemas o la Facultad de Ciencias y Tecnología.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "columnName": "He participado en actividades de difusión de oportunidades laborales, convocatorias, pasantías o prácticas profesionales organizadas por la Carrera de Ingeniería de Sistemas.",
+      "text": "He participado en actividades de difusión de oportunidades laborales, convocatorias, pasantías o prácticas profesionales organizadas por la Carrera de Ingeniería de Sistemas.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "columnName": "He participado en actividades de vinculación entre profesionales del sector tecnológico, empleadores, docentes y estudiantes de la Carrera de Ingeniería de Sistemas para el intercambio de conocimientos, experiencias y desarrollo de trabajos conjuntos.",
+      "text": "He participado en actividades de vinculación entre profesionales del sector tecnológico, empleadores, docentes y estudiantes de la Carrera de Ingeniería de Sistemas para el intercambio de conocimientos, experiencias y desarrollo de trabajos conjuntos.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "columnName": "Como empleador, he sido consultado sobre el desempeño profesional de los titulados de Ingeniería de Sistemas, con el propósito de retroalimentar el perfil profesional y el plan de estudios de la Carrera.",
+      "text": "Como empleador, he sido consultado sobre el desempeño profesional de los titulados de Ingeniería de Sistemas, con el propósito de retroalimentar el perfil profesional y el plan de estudios de la Carrera.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "columnName": "Como empleador, la Carrera de Ingeniería de Sistemas ha consultado nuestra opinión respecto a la pertinencia de la formación impartida y su correspondencia con las necesidades del sector tecnológico y laboral.",
+      "text": "Como empleador, la Carrera de Ingeniería de Sistemas ha consultado nuestra opinión respecto a la pertinencia de la formación impartida y su correspondencia con las necesidades del sector tecnológico y laboral.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "columnName": "Cuando nuestra organización requiere profesionales del área de Sistemas, recurrimos a la Universidad Mayor de San Simón y a la Carrera de Ingeniería de Sistemas como fuente de búsqueda de talento profesional.",
+      "text": "Cuando nuestra organización requiere profesionales del área de Sistemas, recurrimos a la Universidad Mayor de San Simón y a la Carrera de Ingeniería de Sistemas como fuente de búsqueda de talento profesional.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "columnName": "He sido consultado periódicamente por la Carrera de Ingeniería de Sistemas durante sus procesos de autoevaluación y mejora continua.",
+      "text": "He sido consultado periódicamente por la Carrera de Ingeniería de Sistemas durante sus procesos de autoevaluación y mejora continua.",
+      "type": "MATRIX_LIKERT",
+      "section": "RELACIÓN DE LA CARRERA CON LA ORGANIZACIÓN",
+      "matrixGroup": "De acuerdo a los siguientes criterios:",
+      "likertScaleName": "Empleadores acuerdo 4",
+      "personalData": false,
+      "options": [
+        {
+          "displayText": "Totalmente de acuerdo",
+          "numericValue": 4.0,
+          "position": 1
+        },
+        {
+          "displayText": "Parcialmente de acuerdo",
+          "numericValue": 3.0,
+          "position": 2
+        },
+        {
+          "displayText": "Totalmente desacuerdo",
+          "numericValue": 1.0,
+          "position": 3
+        },
+        {
+          "displayText": "No sabe",
+          "numericValue": null,
+          "position": 4
+        }
+      ]
+    }
+  ]
+}

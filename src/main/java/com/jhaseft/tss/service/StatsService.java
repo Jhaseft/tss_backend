@@ -151,6 +151,11 @@ public class StatsService {
                 dto.setSampleResponses(values.stream().limit(10).toList());
                 dto.setKeywords(extractKeywords(values));
             }
+            // Datos personales de contacto: no se exponen valores crudos en el panel (I2.6 / I4.9 /
+            // CP-19). Solo se informa cuántos registros los contienen; el valor queda reservado.
+            case EMAIL, PHONE, URL ->
+                dto.setSampleResponses(values.isEmpty() ? List.of()
+                        : List.of("🔒 " + values.size() + " respuesta(s) · dato de contacto reservado"));
             default -> dto.setSampleResponses(values.stream().limit(10).toList());
         }
         return dto;

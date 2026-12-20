@@ -1,17 +1,21 @@
 package com.jhaseft.tss.controller;
 
 import com.jhaseft.tss.service.ExportService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.NoSuchElementException;
 
 @RestController
 @RequestMapping("/api")
 public class ExportController {
+
+    private static final Logger log = LoggerFactory.getLogger(ExportController.class);
 
     private final ExportService exportService;
 
@@ -31,8 +35,15 @@ public class ExportController {
                     .body(data);
         } catch (NoSuchElementException e) {
             return ResponseEntity.notFound().build();
-        } catch (IOException e) {
-            return ResponseEntity.internalServerError().build();
+        } catch (Exception e) {
+            // Devuelve el motivo en texto (en vez de un 500 opaco) para poder diagnosticar
+            // por qué falla la descarga: era el caso de I4.11 (0/4 libros entregados).
+            String msg = "No se pudo generar el Excel: " + e.getClass().getSimpleName()
+                    + (e.getMessage() != null ? " · " + e.getMessage() : "");
+            log.error("Fallo al exportar Excel de la encuesta {}", id, e);
+            return ResponseEntity.internalServerError()
+                    .contentType(MediaType.TEXT_PLAIN)
+                    .body(msg.getBytes(StandardCharsets.UTF_8));
         }
     }
 }

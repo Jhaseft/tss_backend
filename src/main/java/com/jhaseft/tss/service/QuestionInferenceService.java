@@ -519,7 +519,11 @@ public class QuestionInferenceService {
                 .trim()
                 .replace("á", "a").replace("é", "e").replace("í", "i")
                 .replace("ó", "o").replace("ú", "u").replace("ü", "u")
-                .replace("ñ", "n").replace("à", "a").replace("è", "e");
+                .replace("ñ", "n").replace("à", "a").replace("è", "e")
+                // Quita separadores colgantes al inicio/fin ("Analista," → "analista") para que
+                // una opción con coma final no genere una segunda barra de 1 persona (M05 · CP-07).
+                // Solo recorta en los bordes: las comas internas de un cargo se conservan.
+                .replaceAll("^[;,\\s]+|[;,\\s]+$", "");
     }
 
     private String capitalize(String s) {

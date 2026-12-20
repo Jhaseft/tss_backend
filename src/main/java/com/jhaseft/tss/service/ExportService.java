@@ -90,7 +90,7 @@ public class ExportService {
 
         Row titleRow = sheet.createRow(rowNum++);
         cell(titleRow, 0, survey.getName(), title);
-        cell(titleRow, 1, "Origen: " + survey.getOrigin().name(), null);
+        cell(titleRow, 1, "Origen: " + (survey.getOrigin() != null ? survey.getOrigin().name() : "—"), null);
         cell(titleRow, 2, "Respuestas: " + submissions.size(), null);
         rowNum++;
 
@@ -99,8 +99,7 @@ public class ExportService {
         cell(hdr, 1, "Fuente", header);
         cell(hdr, 2, "Fecha", header);
         for (int i = 0; i < questions.size(); i++) {
-            String txt = questions.get(i).getText();
-            cell(hdr, 3 + i, txt.length() > 80 ? txt.substring(0, 80) + "…" : txt, header);
+            cell(hdr, 3 + i, trunc(questions.get(i).getText(), 80), header);
         }
 
         for (Submission sub : submissions) {
@@ -149,8 +148,7 @@ public class ExportService {
             if (values.isEmpty()) continue;
 
             Row qRow = sheet.createRow(rowNum++);
-            String txt = q.getText();
-            cell(qRow, 0, txt.length() > 100 ? txt.substring(0, 100) + "…" : txt, title);
+            cell(qRow, 0, trunc(q.getText(), 100), title);
 
             Row hdr = sheet.createRow(rowNum++);
             cell(hdr, 0, "Opción", header);
@@ -249,8 +247,7 @@ public class ExportService {
             double max = nums.stream().mapToDouble(d -> d).max().orElse(0);
 
             Row row = sheet.createRow(rowNum++);
-            String txt = q.getText();
-            cell(row, 0, txt.length() > 100 ? txt.substring(0, 100) + "…" : txt, null);
+            cell(row, 0, trunc(q.getText(), 100), null);
             numCell(row, 1, (long) nums.size(), null);
             numCell(row, 2, mean, num);
             numCell(row, 3, std, num);
@@ -263,6 +260,13 @@ public class ExportService {
     }
 
     // ── Helpers ──────────────────────────────────────────────────────────────
+
+    // Trunca de forma segura ante textos nulos: una pregunta sin texto no debe abortar
+    // toda la generación del libro (causa de que las 4 descargas fallaran con 500).
+    private String trunc(String s, int max) {
+        if (s == null) return "";
+        return s.length() > max ? s.substring(0, max) + "…" : s;
+    }
 
     private void cell(Row row, int col, String value, CellStyle style) {
         Cell c = row.createCell(col);

@@ -37,3 +37,6 @@ docs/informe/
 
 ### Respaldos de BD (pg_dump) ###
 backups/
+
+# Seed con datos de encuestados (entregar por canal privado, no commitear)
+db/seed/tss_seed.sql

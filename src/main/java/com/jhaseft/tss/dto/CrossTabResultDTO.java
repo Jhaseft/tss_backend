@@ -16,6 +16,12 @@ public class CrossTabResultDTO {
     private long[] colTotals;
     private long n;
 
+    // Declaración de la muestra efectiva del cruce (M06 · CP-09/CP-11): cuántos encuestados
+    // respondieron AMBAS variables (base elegible), cuántos entraron en la tabla (n) y cuántos
+    // quedaron fuera por no caer en una categoría única (p. ej. respuestas con dos áreas).
+    private long eligibleBoth;
+    private long excludedCount;
+
     private double chiSquare;
     private int degreesOfFreedom;
     private double pValue;
@@ -66,6 +72,12 @@ public class CrossTabResultDTO {
 
     public long getN() { return n; }
     public void setN(long n) { this.n = n; }
+
+    public long getEligibleBoth() { return eligibleBoth; }
+    public void setEligibleBoth(long eligibleBoth) { this.eligibleBoth = eligibleBoth; }
+
+    public long getExcludedCount() { return excludedCount; }
+    public void setExcludedCount(long excludedCount) { this.excludedCount = excludedCount; }
 
     public double getChiSquare() { return chiSquare; }
     public void setChiSquare(double chiSquare) { this.chiSquare = chiSquare; }

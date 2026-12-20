@@ -79,6 +79,13 @@ public class AnalysisService {
             for (int c = 0; c < C; c++)
                 rowPct[r][c] = rowTotals[r] > 0 ? obs[r][c] * 100.0 / rowTotals[r] : 0.0;
 
+        // Base elegible = encuestados que respondieron AMBAS variables; n = los que entraron en la
+        // tabla; la diferencia son respuestas que no caen en una categoría única (p. ej. dos áreas).
+        Set<Long> answered1 = answeredSubmissions(id1, subIds, v1);
+        Set<Long> answered2 = answeredSubmissions(id2, subIds, v2);
+        answered1.retainAll(answered2);
+        long eligibleBoth = answered1.size();
+
         CrossTabResultDTO result = new CrossTabResultDTO();
         result.setQuestionId1(id1);
         result.setQuestionText1(v1.text());
@@ -91,6 +98,8 @@ public class AnalysisService {
         result.setRowTotals(rowTotals);
         result.setColTotals(colTotals);
         result.setN(n);
+        result.setEligibleBoth(eligibleBoth);
+        result.setExcludedCount(Math.max(0, eligibleBoth - n));
 
         if (R < 2 || C < 2 || n == 0) {
             result.setWarning("Se necesitan al menos 2 categorías con respuestas en cada variable.");
@@ -129,6 +138,11 @@ public class AnalysisService {
 
         Question q = questionRepo.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Question not found: " + id));
+        // La pregunta debe pertenecer a la encuesta en curso: evita cruzar con el catálogo de otra
+        // encuesta cuando el selector aún no se ha recargado (M07 · CP-14).
+        if (q.getSurvey() == null || !surveyId.equals(q.getSurvey().getId()))
+            throw new IllegalArgumentException(
+                    "La pregunta " + id + " no pertenece a la encuesta " + surveyId + ".");
         List<QuestionOption> opts = optionRepo.findByQuestionIdOrderByPosition(id);
         Map<Long, String> answers = loadAnswerMap(id, subIds);   // sid → valor normalizado
 
@@ -159,6 +173,20 @@ public class AnalysisService {
             if (label != null) bySubmission.put(sid, label);
         });
         return new ResolvedVariable(q.getText(), q.getType().name(), orderedLabels, bySubmission);
+    }
+
+    /**
+     * Submissions que respondieron la variable (antes de exigir que caigan en una categoría única).
+     * Para una variable derivada no hay exclusión por multivalor, así que basta con su mapa resuelto.
+     */
+    private Set<Long> answeredSubmissions(Long id, List<Long> subIds, ResolvedVariable resolved) {
+        if (derivedVariables.isDerived(id)) return new HashSet<>(resolved.bySubmission().keySet());
+        return answerRepo.findByQuestionIdAndSubmissionIdIn(id, subIds).stream()
+                .filter(a -> !a.isNotApplicable()
+                        && a.getNormalizedValue() != null
+                        && !a.getNormalizedValue().isBlank())
+                .map(a -> a.getSubmission().getId())
+                .collect(Collectors.toSet());
     }
 
     private Map<Long, String> loadAnswerMap(Long qId, List<Long> subIds) {
