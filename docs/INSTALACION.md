@@ -1,38 +1,71 @@
 # Manual de instalación — Sistema de encuestas ARCUSUR
 
-Deja el sistema corriendo en una máquina nueva **con los datos ya cargados**
-(encuesta 14 = 80 empleadores, encuesta 15 = 184 titulados) y los usuarios admin listos.
+Al terminar estos pasos el sistema queda corriendo **igual que ahora**: con las dos encuestas
+ya cargadas (encuesta **14 = 80 empleadores**, encuesta **15 = 184 titulados**) y los usuarios
+listos para iniciar sesión.
 
-## 1. Requisitos
+> **Idea clave:** el `.env` solo *conecta* la aplicación a una base de datos; **no carga datos**.
+> Los datos se cargan **una sola vez** restaurando el seed (Paso 3). Ese paso es la "migración".
 
-| Componente | Versión | Nota |
+---
+
+## Paso 0 — Instalar lo necesario
+
+| Programa | Versión | Para qué |
 |---|---|---|
-| Java (JDK) | 21 | para el backend Spring Boot |
-| PostgreSQL | 17 | el seed se generó con pg_dump 17 |
-| Node.js | 20+ | para el frontend Next.js |
-| Maven | se usa el wrapper `mvnw` incluido | no hace falta instalar Maven |
+| **PostgreSQL** | 17 | base de datos |
+| **Java JDK** | 21 | backend |
+| **Node.js** | 20 o más | frontend |
 
-No hace falta crear tablas a mano: el seed trae el esquema completo y, además, el backend
-usa `spring.jpa.hibernate.ddl-auto=update`, que ajusta el esquema desde las entidades al arrancar.
-
-## 2. Base de datos (datos ya cargados)
-
-El seed está en `tss_backend/db/seed/tss_seed.sql`. Es un volcado completo (esquema + datos).
-
-### Windows (PowerShell)
-```powershell
-cd tss_backend\db\seed
-.\restore.ps1 -DbHost localhost -Port 5432 -DbName tss -DbUser postgres
+Comprueba que están instalados:
+```bash
+psql --version      # debe decir 17.x
+java -version       # debe decir 21
+node --version      # 20 o más
 ```
 
-### Linux / macOS
+---
+
+## Paso 1 — Descomprimir el proyecto
+
+Deja las dos carpetas juntas:
+```
+proyecto/
+ ├─ tss_backend/
+ └─ tss_frontend/
+```
+El archivo de datos `tss_backend/db/seed/tss_seed.sql` se entrega aparte (tiene datos de
+contacto, no viaja en el repositorio): colócalo dentro de `tss_backend/db/seed/`.
+
+---
+
+## Paso 2 — Crear la base de datos vacía
+
+```bash
+createdb -U postgres tss
+```
+Si te pide contraseña, es la de tu usuario de PostgreSQL. (Si el usuario no es `postgres`,
+cámbialo en el comando.)
+
+---
+
+## Paso 3 — Cargar los datos (la "migración") ⭐
+
+Este paso llena la base con TODO (tablas + encuestas + usuarios). Es un solo comando.
+
+**Windows (PowerShell):**
+```powershell
+cd tss_backend\db\seed
+.\restore.ps1 -DbUser postgres
+```
+
+**Linux / macOS:**
 ```bash
 cd tss_backend/db/seed
 DB_USER=postgres ./restore.sh
 ```
 
-El script crea la base `tss`, restaura el seed y al final imprime la verificación:
-
+Al final debe imprimir exactamente esto (así confirmas que cargó bien):
 ```
  survey_id | count
 -----------+-------
@@ -40,52 +73,55 @@ El script crea la base `tss`, restaura el seed y al final imprime la verificaci�
         15 |   184
 ```
 
-> Si prefieres hacerlo a mano:
+> ¿Prefieres a mano, sin script? Es lo mismo:
 > ```bash
-> createdb -U postgres tss
-> psql -U postgres -d tss -v ON_ERROR_STOP=1 -f tss_seed.sql
+> psql -U postgres -d tss -f tss_seed.sql
 > ```
 
-## 3. Backend (Spring Boot)
+---
 
-Crea `tss_backend/.env` (no se versiona) con tus datos locales:
+## Paso 4 — Configurar y arrancar el BACKEND
 
+Crea el archivo `tss_backend/.env` con este contenido (cambia solo la contraseña y el secreto):
 ```properties
 APP_NAME=tss
 PORT=8000
 FRONTEND_URL=http://localhost:3000
 DB_URL=jdbc:postgresql://localhost:5432/tss?sslmode=disable
 DB_USER=postgres
-DB_PASSWORD=<tu_password_de_postgres>
-JWT_SECRET=<cadena_larga_aleatoria_min_32_caracteres>
+DB_PASSWORD=TU_CONTRASEÑA_DE_POSTGRES
+JWT_SECRET=pon_aqui_una_cadena_larga_de_al_menos_32_caracteres
 ```
 
-Arrancar:
+Arranca:
 ```bash
 cd tss_backend
-./mvnw spring-boot:run        # Windows: .\mvnw.cmd spring-boot:run
+./mvnw spring-boot:run          # Windows: .\mvnw.cmd spring-boot:run
 ```
-Queda escuchando en `http://localhost:8000`.
+Cuando veas *"Started ... in X seconds"* el backend está en `http://localhost:8000`.
 
-## 4. Frontend (Next.js)
+---
 
-Crea `tss_frontend/.env.local`:
+## Paso 5 — Configurar y arrancar el FRONTEND
+
+Crea el archivo `tss_frontend/.env.local`:
 ```properties
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
-Arrancar:
+Arranca:
 ```bash
 cd tss_frontend
 npm install
-npm run dev                   # desarrollo en http://localhost:3000
-# o para producción:
-npm run build && npm start
+npm run dev
 ```
+Queda en `http://localhost:3000`.
 
-## 5. Acceso
+---
 
-Abre `http://localhost:3000` e inicia sesión con uno de los usuarios del seed:
+## Paso 6 — Entrar al sistema
+
+Abre `http://localhost:3000` e inicia sesión con un usuario del seed:
 
 | Correo | Rol |
 |---|---|
@@ -93,33 +129,35 @@ Abre `http://localhost:3000` e inicia sesión con uno de los usuarios del seed:
 | `crisvera@saatsito.com` | admin |
 | `henry@saatico.com` | admin |
 
-> Las contraseñas son las del entorno original (hash en el seed). Si no las tienes,
-> crea un usuario nuevo con `POST /api/users` o restablece el hash directamente en
-> `jhi_user.password_hash` (BCrypt).
+(Las contraseñas son las del entorno original. Si no las tienes, crea otro usuario desde
+*Usuarios → Nuevo usuario* o restablece el hash BCrypt en `jhi_user.password_hash`.)
 
-## 6. Verificación rápida
+---
 
-1. Dashboard de la encuesta 15 → debe mostrar **184** respuestas.
-2. **Exportar → Excel completo** → descarga `encuesta_15.xlsx` con 3 hojas (M08).
-3. **Análisis** → un cruce declara "respondieron ambas / entraron / excluidos" (M06).
+## Paso 7 — Comprobar que quedó igual que ahora
 
-## 7. Notas
+1. Dashboard de la encuesta 15 → **184** respuestas.
+2. **Exportar → Excel completo** → descarga `encuesta_15.xlsx` con 3 hojas.
+3. **Análisis** → un cruce muestra "respondieron ambas / entraron / excluidos".
 
-- **No uses `C:\Users\ASUS\Desktop\TSS\data_ejemplo`**: esos `.xlsx` están desactualizados
-  (titulados 148, empleadores 53). Los datos vigentes (184/80) son los del seed.
-- **Definiciones de encuesta (JSON)**: en `db/seed/definitions/` están `survey_14_definition.json`
-  y `survey_15_definition.json`, el payload exacto de `POST /api/surveys/from-definition`. Sirven para
-  recrear la **estructura** (preguntas, opciones, escalas Likert, matrices) sin depender de los `.xlsx`.
-  Solo contienen estructura (sin datos de encuestados), por eso sí se versionan. Para recrear la
-  estructura en otra instancia:
-  ```bash
-  curl -X POST http://localhost:8000/api/surveys/from-definition \
-    -H "Content-Type: application/json" \
-    --data-binary @db/seed/definitions/survey_15_definition.json
-  ```
-  Se regeneran desde el seed con `python db/seed/generar_definiciones.py`.
-- Para cargar **otras** encuestas desde cero: subir el archivo en *Admin → Encuestas → Subir*
-  (`POST /api/surveys/{id}/import-responses`) o crear la definición con
-  `POST /api/surveys/from-definition`.
-- El seed contiene datos de contacto de encuestados: **no publicar `tss_seed.sql` en un repo
-  público** (va en `.gitignore`); entregarlo al ingeniero por un canal privado.
+Si estos tres funcionan, el sistema está idéntico al actual. ✔️
+
+---
+
+## Preguntas frecuentes
+
+**¿El `.env` carga los datos?** No. Solo conecta la app a la base. Los datos los carga el Paso 3.
+
+**¿Tengo que correr el Paso 3 cada vez?** No. Es una sola vez. Luego solo arrancas backend (Paso 4)
+y frontend (Paso 5).
+
+**¿Y si cambio las entidades del backend?** No pasa nada con los datos: el backend usa
+`ddl-auto=update`, que solo agrega/ajusta columnas que falten; no borra lo cargado.
+
+**No uses `data_ejemplo`.** Los `.xlsx` de esa carpeta están desactualizados (148 titulados / 53
+empleadores). Los datos vigentes (184 / 80) son los del seed del Paso 3.
+
+**Definiciones de encuesta (JSON).** En `db/seed/definitions/` están `survey_14_definition.json` y
+`survey_15_definition.json`: el cuerpo exacto de `POST /api/surveys/from-definition` para recrear la
+**estructura** (preguntas, opciones, escalas, matrices) sin los `.xlsx`. Solo tienen estructura, sin
+datos de encuestados. Se regeneran con `python db/seed/generar_definiciones.py`.
